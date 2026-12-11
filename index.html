@@ -1,0 +1,812 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FutureVault | Digital Museum of Tomorrow</title>
+
+<style>
+
+:root {
+    --bg: #080d1c;
+    --panel: #111a31;
+    --text: #eef3ff;
+    --muted: #aab7d3;
+    --cyan: #63e6ff;
+    --violet: #a78bfa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,28,0.95);
+    border-bottom: 1px solid #25304b;
+}
+
+.nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+/* COMMON */
+
+section {
+    scroll-margin-top: 90px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: var(--cyan);
+}
+
+h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border: 1px solid var(--cyan);
+    border-radius: 30px;
+    margin: 25px 10px 0 0;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--cyan);
+    color: #080d1c;
+    transform: translateY(-3px);
+}
+
+.primary {
+    background: var(--cyan);
+    color: #080d1c;
+    font-weight: bold;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 70px 0;
+}
+
+.planet-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+}
+
+.planet {
+    height: 240px;
+    width: 240px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #b8f5ff,
+        #4d7cf0 35%,
+        #3c2d88 70%,
+        #121b42
+    );
+
+    box-shadow: 0 0 90px rgba(99,230,255,0.4);
+    position: relative;
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 90px;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    top: 30%;
+    left: -22%;
+    transform: rotate(-20deg);
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, #172440, #10182d);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #293752;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 35px rgba(99,230,255,0.12);
+}
+
+.icon {
+    font-size: 35px;
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--cyan);
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* PAGE SECTIONS */
+
+.page-heading {
+    padding: 80px 0 45px;
+}
+
+.page-heading h2 {
+    font-size: 48px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.panel {
+    padding: 30px;
+    border-radius: 18px;
+    background: var(--panel);
+    border: 1px solid #293752;
+}
+
+.panel ul {
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+.panel li {
+    margin: 12px 0;
+}
+
+/* SPECIAL BANNER */
+
+.banner {
+    padding: 55px;
+    border-radius: 25px;
+    background: linear-gradient(
+        110deg,
+        rgba(99,230,255,0.15),
+        rgba(167,139,250,0.15)
+    );
+    border: 1px solid #293752;
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 50px;
+    border-top: 1px solid #293752;
+    padding: 30px 0;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .nav {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .planet {
+        width: 180px;
+        height: 180px;
+    }
+
+    .planet::after {
+        width: 260px;
+        height: 70px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    .banner {
+        padding: 30px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container nav">
+
+    <a href="#home" class="logo">
+        FUTURE<span>VAULT</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#exhibits">Exhibits</a>
+        <a href="#transport">Transport</a>
+        <a href="#cities">Smart Cities</a>
+        <a href="#space">Space</a>
+        <a href="#about">About</a>
+    </nav>
+
+</div>
+</header>
+
+<!-- HOME PAGE -->
+
+<main>
+
+<section class="container hero" id="home">
+
+    <div>
+
+        <p class="eyebrow">A DIGITAL MUSEUM OF TOMORROW</p>
+
+        <h1>
+            STEP INTO<br>
+            <span>WHAT'S NEXT.</span>
+        </h1>
+
+        <p>
+            Explore the ideas, inventions and bold possibilities
+            shaping the world of tomorrow — from intelligent
+            cities to journeys beyond Earth.
+        </p>
+
+        <a href="#exhibits" class="btn primary">
+            Explore The Vault
+        </a>
+
+        <a href="#about" class="btn">
+            Our Mission
+        </a>
+
+    </div>
+
+    <div class="planet-area">
+        <div class="planet"></div>
+    </div>
+
+</section>
+
+<!-- EXHIBITIONS -->
+
+<section class="section" id="exhibits">
+
+<div class="container">
+
+    <div class="section-title">
+
+        <p class="eyebrow">THE COLLECTION</p>
+
+        <h2>Explore The Future</h2>
+
+        <p>
+            Discover technologies that may transform
+            the world and human civilisation.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">✧</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+                Explore intelligent systems that support
+                human creativity, research and innovation.
+            </p>
+            <span class="tag">INTELLIGENT FUTURE</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">♧</div>
+            <h3>Green Energy</h3>
+            <p>
+                Discover solar power, wind energy
+                and sustainable energy solutions.
+            </p>
+            <span class="tag">POWER THE FUTURE</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">◇</div>
+            <h3>Biotechnology</h3>
+            <p>
+                Explore innovations in biology,
+                agriculture and healthcare.
+            </p>
+            <span class="tag">SCIENCE FOR LIFE</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">⌘</div>
+            <h3>Robotics</h3>
+            <p>
+                Discover machines designed to
+                assist humans in different industries.
+            </p>
+            <span class="tag">SMART MACHINES</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">▤</div>
+            <h3>Virtual Reality</h3>
+            <p>
+                Experience immersive digital
+                environments for education and entertainment.
+            </p>
+            <span class="tag">BEYOND REALITY</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">♧</div>
+            <h3>Circular Design</h3>
+            <p>
+                Explore products designed for
+                repair, reuse and recycling.
+            </p>
+            <span class="tag">SUSTAINABLE LIVING</span>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- FUTURE TRANSPORTATION -->
+
+<section class="section" id="transport">
+
+<div class="container">
+
+    <div class="page-heading">
+
+        <p class="eyebrow">EXHIBIT 01 / MOBILITY</p>
+
+        <h2>Movement,<br><span>Reimagined.</span></h2>
+
+        <p>
+            Discover how technology may transform
+            transportation and connectivity.
+        </p>
+
+    </div>
+
+    <div class="two-column">
+
+        <div class="panel">
+            <h3>Electric Mobility</h3>
+            <p>
+                Electric vehicles can reduce tailpipe
+                pollution and support cleaner transportation.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Connected Transit</h3>
+            <p>
+                Digital transport systems can help
+                passengers plan their journeys efficiently.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Walkable Cities</h3>
+            <p>
+                Safe footpaths and cycling routes
+                can improve urban mobility.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Future Accessibility</h3>
+            <p>
+                Transportation should be affordable,
+                accessible and safe for everyone.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- SMART CITIES -->
+
+<section class="section" id="cities">
+
+<div class="container">
+
+    <div class="page-heading">
+
+        <p class="eyebrow">EXHIBIT 02 / URBAN FUTURES</p>
+
+        <h2>Better Cities<br><span>By Design.</span></h2>
+
+        <p>
+            Imagine cities where technology and
+            sustainability work together.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">☼</div>
+            <h3>Clean Energy</h3>
+            <p>
+                Solar panels and efficient buildings
+                can reduce energy waste.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">♧</div>
+            <h3>Urban Nature</h3>
+            <p>
+                Parks, trees and green roofs
+                support healthier environments.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">◇</div>
+            <h3>Water Management</h3>
+            <p>
+                Rainwater harvesting and recycling
+                can conserve water.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⌂</div>
+            <h3>Smart Buildings</h3>
+            <p>
+                Intelligent systems can improve
+                building energy efficiency.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">▦</div>
+            <h3>Digital Services</h3>
+            <p>
+                Digital public services can
+                improve access to information.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">↗</div>
+            <h3>Resilient Planning</h3>
+            <p>
+                Better planning can help cities
+                prepare for environmental challenges.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- SPACE EXPLORATION -->
+
+<section class="section" id="space">
+
+<div class="container">
+
+    <div class="page-heading">
+
+        <p class="eyebrow">EXHIBIT 03 / BEYOND EARTH</p>
+
+        <h2>The Space<br><span>Frontier.</span></h2>
+
+        <p>
+            Explore humanity's curiosity about
+            the universe and life beyond Earth.
+        </p>
+
+    </div>
+
+    <div class="two-column">
+
+        <div class="panel">
+            <h3>Robotic Missions</h3>
+            <p>
+                Spacecraft and robotic rovers help
+                scientists explore distant worlds.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Earth From Above</h3>
+            <p>
+                Satellites support weather forecasting,
+                communication and environmental monitoring.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Life Beyond Earth</h3>
+            <p>
+                Scientists study habitats and
+                life-support systems for space missions.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Responsible Exploration</h3>
+            <p>
+                Space exploration requires careful
+                planning and environmental responsibility.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+<div class="container">
+
+    <div class="page-heading">
+
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+
+        <h2>Curiosity Is Our<br><span>Starting Point.</span></h2>
+
+        <p>
+            FutureVault is a digital museum concept
+            that explores technologies and innovations
+            shaping the future.
+        </p>
+
+    </div>
+
+    <div class="two-column">
+
+        <div class="panel">
+
+            <h3>Project Objectives</h3>
+
+            <ul>
+                <li>Explore emerging technologies.</li>
+                <li>Present information attractively.</li>
+                <li>Promote sustainable innovation.</li>
+                <li>Demonstrate website development.</li>
+                <li>Create a responsive website.</li>
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Technologies Used</h3>
+
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>CSS Grid</li>
+                <li>Flexbox</li>
+                <li>Media Queries</li>
+                <li>CSS Transitions</li>
+            </ul>
+
+            <p style="margin-top:15px;">
+                This project is developed without JavaScript.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="section">
+
+<div class="container banner">
+
+    <p class="eyebrow">OUR VISION</p>
+
+    <h2>THE FUTURE STARTS WITH IMAGINATION.</h2>
+
+    <p>
+        Technology is not just about inventions.
+        It is about creating a better, smarter
+        and more sustainable world for everyone.
+    </p>
+
+    <a href="#home" class="btn primary">
+        Back To Top ↑
+    </a>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <h3>FUTURE<span style="color:#63e6ff;">VAULT</span></h3>
+
+        <p>
+            A Digital Museum Of Tomorrow
+        </p>
+
+        <p>
+            © 2026 FutureVault | IWT Project
+        </p>
+
+        <p>
+            Designed and developed by Harpreet Kaur
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
+```
